@@ -1,0 +1,56 @@
+Optimus Detection Studio
+Copyright 2026 Arpan Raval
+
+This product is licensed under the GNU Affero General Public License, version 3
+(AGPL-3.0-only; see LICENSE).
+
+This product includes and/or builds upon the following third-party content
+and open-source projects. Their respective attributions and licenses are
+acknowledged below.
+
+--------------------------------------------------------------------------------
+MITRE ATT&CK®
+--------------------------------------------------------------------------------
+This product includes data derived from the MITRE ATT&CK® knowledge base
+(e.g. public/enterprise-attack-data.json and related MITRE technique, tactic,
+mitigation, and data-source mappings used throughout the application).
+
+    © 2015-2026 The MITRE Corporation. This work is reproduced and distributed
+    with the permission of The MITRE Corporation.
+
+ATT&CK® is a registered trademark of The MITRE Corporation. Use of the
+ATT&CK knowledge base is subject to the MITRE ATT&CK Terms of Use:
+    https://attack.mitre.org/resources/legal-and-branding/terms-of-use/
+
+--------------------------------------------------------------------------------
+SigmaHQ / pySigma
+--------------------------------------------------------------------------------
+The in-browser Sigma rule conversion feature is powered by the SigmaHQ
+pySigma project and its backend/pipeline packages, loaded at runtime via
+Pyodide/micropip. Sigma and pySigma are developed by the SigmaHQ community.
+
+    pySigma: https://github.com/SigmaHQ/pySigma
+    License: GNU Lesser General Public License v2.1 (LGPL-2.1)
+
+SigmaHQ detection rules have a separate license: Detection Rule License 1.1.
+The Sigma specification and logo are public domain. See the upstream notice:
+    https://github.com/SigmaHQ/sigma/blob/master/LICENSE
+
+Rules imported from SigmaHQ or other vendors retain their upstream licenses
+and attribution requirements. The application's AGPL-3.0 license does not
+relicense imported detection content.
+
+--------------------------------------------------------------------------------
+PyYAML
+--------------------------------------------------------------------------------
+The PyYAML wheel in public/wheels is distributed under the MIT license.
+Its copyright and complete license are included in the wheel at
+pyyaml-6.0.3.dist-info/licenses/LICENSE.
+    https://github.com/yaml/pyyaml
+
+--------------------------------------------------------------------------------
+Other open-source dependencies
+--------------------------------------------------------------------------------
+This product depends on additional open-source software listed in package.json.
+Each such dependency is distributed under its own license; see the respective
+packages for details.

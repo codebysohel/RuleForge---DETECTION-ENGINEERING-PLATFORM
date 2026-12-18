@@ -1,0 +1,101 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Internal docs (security audits, roadmaps, plans)
+.internal/
+docs/
+MARKET_COMPARISON_ANVILOGIC.md
+
+# Generated output files
+scripts/threat-group-enrichment/enrichment-output/
+
+# Claude/MCP local config
+.claude/
+.mcp.json
+.playwright-mcp/
+.superpowers/
+.antigravitycli/
+
+# Supabase local/temp files
+supabase/.temp/
+
+# Backup and temp files
+.backup-*/
+*.backup
+old_backup_*
+tempcon/
+.tmp-deploy-bundle.json
+.tmp/
+
+# Accidental home/profile directories (Windows path resolution artifacts)
+~/
+%USERPROFILE%/
+%SystemDrive%/
+
+# Bun cache
+.bun/
+
+# Lock files
+# bun.lock is committed so CI, Vercel, and forks install identical, reproducible
+# dependency versions (an uncommitted lockfile let newer deps break type-check).
+package-lock.json
+# deno.lock is NOT committed: CI type-checks the edge functions with
+# `deno check --no-lock`, so a tracked lockfile would pin nothing CI reads
+# while churning on every local check.
+deno.lock
+
+# Windows artifacts
+nul
+
+# Loose audit / design-iteration screenshots at the repo root.
+# Tracked PNGs live under public/ or src/ and are not affected.
+/*.png
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vendor/external content (now lives in .internal/)
+# Vendor Detection Content/ — moved to .internal/
+
+.vercel
+scripts/test-api-keys.ts
+
+# Unused / work-in-progress artifacts kept on disk but excluded from commits.
+# - current_git_landing.tsx, initial_auth.tsx: scratch files at repo root
+# - enterprise-attack-data.json (root): stale duplicate of public/enterprise-attack-data.json
+/current_git_landing.tsx
+/initial_auth.tsx
+/enterprise-attack-data.json
+
+# Local tool output and generated artifacts (never commit).
+# - brag-output/: launch-video renders (~1.3 GB); output/: ad-hoc deploy bundles and playwright captures
+# - .playwright-cli/: Playwright CLI console/page logs; .agents/ + skills-lock.json: skill installer state
+/brag-output*/
+/output/
+/.playwright-cli/
+/.agents/
+/skills-lock.json
+/artifacts/

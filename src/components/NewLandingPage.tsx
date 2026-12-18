@@ -1,0 +1,282 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { BrandArtwork } from '@/components/brand/BrandArtwork';
+import { Icon } from './Icon';
+import { PROJECT_REPOSITORY_URL } from '@/lib/projectLinks';
+import './new-landing/tokens/landing.css';
+import { PlatformShowcase } from './new-landing/PlatformShowcase';
+import { HeroFlowScene } from './new-landing/hero/HeroFlowScene';
+
+// ============================================================================
+// CONSTANTS & COLORS
+// ============================================================================
+
+const VENDOR_LOGOS = [
+  { name: 'Splunk', path: '/logos/integrations/splunk.svg', lang: 'SPL', color: 'rgba(77,124,111, 0.25)', border: '#4D7C6F' },     // Green
+  { name: 'Microsoft Sentinel', path: '/logos/integrations/sentinel.svg', lang: 'KQL', color: 'rgba(0, 130, 200, 0.25)', border: '#0082c8' }, // Blue
+  { name: 'Elastic', path: '/logos/integrations/elastic.svg', lang: 'EQL', color: 'rgba(245, 158, 11, 0.25)', border: '#f59e0b' },     // Amber
+  { name: 'CrowdStrike', path: '/logos/integrations/crowdstrike.svg', lang: 'CQL', color: 'rgba(239, 68, 68, 0.25)', border: '#ef4444' },     // Red
+  { name: 'Chronicle', path: '/logos/integrations/chronicle.svg', lang: 'YARA-L', color: 'rgba(139, 92, 246, 0.25)', border: '#8b5cf6' },  // Purple
+  { name: 'Defender XDR', path: '/logos/integrations/defender-xdr.svg', lang: 'KQL', color: 'rgba(37, 99, 235, 0.25)', border: '#2563eb' },  // Royal Blue
+];
+
+const IMPORT_SOURCES = [
+  { name: 'Sigma Rules', path: '/logos/integrations/sigma.svg', count: '3,200+ Core rules', color: 'rgba(77, 124, 111, 0.15)' },
+  { name: 'Splunk ESCU', path: '/logos/integrations/splunk.svg', count: '1,100+ Detections', color: 'rgba(77,124,111, 0.15)' },
+  { name: 'Elastic Rules', path: '/logos/integrations/elastic.svg', count: '900+ Threat alerts', color: 'rgba(245, 158, 11, 0.15)' },
+  { name: 'Chronicle Rules', path: '/logos/integrations/chronicle.svg', count: '800+ Log parsers', color: 'rgba(139, 92, 246, 0.15)' },
+];
+
+// ============================================================================
+// STYLES STUB (Loaded via landing.css import)
+// ============================================================================
+
+const LandingStyles: React.FC = () => null;
+
+// ============================================================================
+// UTILITIES: ScrollReveal with support for scale/perspective reveals
+// ============================================================================
+
+const ScrollReveal: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({ children, className = '', delay = 0 }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        el.classList.add('visible');
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal-up ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+};
+
+// ============================================================================
+// MAIN PAGE COMPONENT
+// ============================================================================
+
+export const NewLandingPage: React.FC<{ onSignIn: () => void }> = ({ onSignIn }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollPercent, setScrollPercent] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        setScrollPercent((window.scrollY / totalHeight) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="landing-root min-h-screen relative" data-brand-tone="light">
+      <LandingStyles />
+
+      {/* Glowing Neon Progress Bar */}
+      <div className="scroll-progress" style={{ width: `${scrollPercent}%` }} />
+
+      {/* Global Neon Ambiences */}
+      <div className="glow-primary -top-40 -right-40 animate-pulse" style={{ animationDuration: '8s' }} />
+      <div className="glow-secondary top-[60vh] -left-40" />
+
+      {/* ━━━ NAV Floating Capsule ━━━ */}
+      <nav className="fixed top-6 left-0 right-0 z-50 px-4 sm:px-8 flex justify-center pointer-events-none">
+        <div
+          className={`w-full max-w-[1500px] flex items-center justify-between pointer-events-auto transition-all duration-500 rounded-full py-3 px-6 sm:px-10 border ${
+            scrolled
+              ? 'bg-surface shadow-[0_12px_40px_-16px_rgba(0,0,0,0.12)] border-outline-variant/60 py-3.5'
+              : 'bg-transparent border-transparent py-5'
+          }`}
+        >
+          <div className="flex items-center gap-3 cursor-pointer group">
+            <BrandArtwork className="h-14 w-14" />
+          </div>
+          <button
+            onClick={onSignIn}
+            className="btn-outline px-6 py-2 text-[11px] font-semibold tracking-wide transition-all"
+          >
+            Sign in
+          </button>
+        </div>
+      </nav>
+
+      {/* ━━━ HERO SECTION — Platform story ━━━ */}
+      <section className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden">
+        <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 relative z-10 flex flex-col items-center">
+
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low mb-7">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="mono text-[9px] font-bold tracking-[0.3em] text-primary uppercase">Detection Studio · Open Source</span>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={100}>
+            <h1 className="font-brand font-bold leading-[1.05] tracking-tight mb-6 text-center max-w-4xl">
+              <span className="block text-[clamp(2.3rem,4.6vw,4rem)] text-on-surface">Detection content is <span className="text-gradient-cyber">abundant.</span></span>
+              <span className="block text-[clamp(2.3rem,4.6vw,4rem)] text-on-surface">Everything around it is broken.</span>
+            </h1>
+          </ScrollReveal>
+
+          <ScrollReveal delay={180}>
+            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-8 max-w-2xl text-center font-light">
+              RuleForge watches the threat landscape, measures your coverage, researches the gaps autonomously,
+              and ships review-ready detections to every SIEM you run — one continuous loop.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={240}>
+            <div className="flex flex-wrap gap-4 items-center justify-center mb-12">
+              <a href={PROJECT_REPOSITORY_URL} target="_blank" rel="noopener noreferrer"
+                className="btn-primary px-9 py-4 text-sm font-semibold tracking-wide inline-flex items-center gap-2.5"
+              >
+                <Icon name="github" className="w-4 h-4" aria-hidden="true" />
+                View on GitHub
+              </a>
+              <a
+                href="#features"
+                className="btn-outline px-7 py-4 text-sm font-semibold tracking-wide flex items-center gap-2 group"
+              >
+                See it in action <span className="group-hover:translate-y-1 transition-transform duration-300">↓</span>
+              </a>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={300} className="w-full">
+            <HeroFlowScene />
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+      {/* ━━━ FEATURES SECTION ━━━ */}
+      <div className="relative z-20 bg-surface border-t border-outline-variant/60">
+        <PlatformShowcase />
+      </div>
+
+      {/* ━━━ STACK INTEGRATIONS Bento grid ━━━ */}
+      <section className="relative z-10 py-36 px-6 sm:px-12 max-w-[1500px] mx-auto border-t border-outline-variant/60">
+        <ScrollReveal>
+          <div className="text-center max-w-3xl mx-auto mb-24">
+            <span className="mono text-[10px] font-bold text-primary tracking-[0.3em] uppercase block mb-4">UNIVERSAL TRANSLATION</span>
+            <h2 className="font-brand text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-gradient-white">Translate between every SIEM you run.</h2>
+            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed font-light">
+              Ingest detections from public sources, translate Sigma into 14 SIEM dialects in the browser, and deploy directly into the platforms your team already uses.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          
+          {/* Target Platforms */}
+          <ScrollReveal delay={100} className="lg:col-span-7">
+            <div className="bento-card h-full p-8 sm:p-10 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-12">
+                <span className="mono text-[11px] font-bold tracking-[0.25em] text-on-surface-variant uppercase">Deploy Systems</span>
+                <span className="mono text-[10px] text-primary border border-primary/30 bg-primary/5 px-3 py-1 rounded-full">14+ Platforms</span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 flex-1">
+                {VENDOR_LOGOS.map((v) => (
+                  <div 
+                    key={v.name} 
+                    className="flex flex-col items-center justify-center gap-4 p-6 rounded-2xl bg-surface-container-low border border-outline-variant/60 transition-all duration-300 group cursor-default hover:scale-[1.03] hover:border-transparent"
+                    style={{
+                      '--hover-glow': v.color,
+                      '--hover-border': v.border,
+                    } as React.CSSProperties}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.boxShadow = `0 10px 30px -10px ${v.color}`;
+                      e.currentTarget.style.borderColor = v.border;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.boxShadow = '';
+                      e.currentTarget.style.borderColor = '';
+                    }}
+                  >
+                    <div className="p-3.5 rounded-xl bg-surface-container-high border border-outline-variant/60 group-hover:scale-115 transition-transform duration-300">
+                      <img src={v.path} alt={v.name} className="w-8 h-8 object-contain opacity-70 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs font-semibold text-on-surface-variant group-hover:text-on-surface transition-colors">{v.name}</div>
+                      <div className="mono text-[8px] tracking-widest text-[#005091] mt-1.5 uppercase font-bold">{v.lang}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Import Sources */}
+          <ScrollReveal delay={220} className="lg:col-span-5">
+            <div className="bento-card h-full p-8 sm:p-10 flex flex-col justify-between">
+              <div className="mb-10">
+                <span className="mono text-[11px] font-bold tracking-[0.25em] text-on-surface-variant uppercase block mb-2">Ingestion Engines</span>
+                <span className="text-xs text-outline font-light">Continuous telemetry mappings in near real-time.</span>
+              </div>
+              
+              <div className="space-y-4 flex-1 flex flex-col justify-center">
+                {IMPORT_SOURCES.map((src) => (
+                  <div 
+                    key={src.name} 
+                    className="flex items-center justify-between p-4.5 rounded-2xl bg-surface-container-low border border-outline-variant/60 transition-all duration-300 group cursor-default hover:translate-x-1.5 hover:border-primary-container"
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.boxShadow = `0 8px 24px -10px rgba(224, 64, 166, 0.3)`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.boxShadow = '';
+                    }}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="p-2.5 rounded-lg bg-surface-container-high border border-outline-variant/60">
+                        <img src={src.path} alt={src.name} className="w-5 h-5 object-contain opacity-80" />
+                      </div>
+                      <span className="text-sm font-medium text-on-surface-variant group-hover:text-on-surface transition-colors">{src.name}</span>
+                    </div>
+                    <span className="mono text-[9px] text-[#4D7C6F] tracking-widest font-bold bg-[#4D7C6F]/5 px-2.5 py-1 rounded-md border border-[#4D7C6F]/20">{src.count}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+      {/* ━━━ FINAL CTA ━━━ */}
+      <section className="relative z-10 py-36 px-6 border-t border-outline-variant/60 overflow-hidden">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle,rgba(120,50,100,0.10)_0%,transparent_60%)] filter blur-3xl pointer-events-none" />
+
+        <div className="max-w-3xl mx-auto text-center relative z-10 flex flex-col items-center">
+          <ScrollReveal>
+            <h2 className="font-brand text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold tracking-tight leading-[1.02] mb-6 text-gradient-white">
+              Bring order to your <span className="text-gradient-cyber">detection program</span>.
+            </h2>
+            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-xl mx-auto mb-12 font-light">
+              Centralize your rules, close coverage gaps, and ship detections across every SIEM you run — in one workspace.
+            </p>
+            <a href={PROJECT_REPOSITORY_URL} target="_blank" rel="noopener noreferrer"
+              className="btn-primary px-12 py-5 text-sm font-semibold tracking-wide inline-flex items-center gap-2.5"
+            >
+              <Icon name="github" className="w-4 h-4" aria-hidden="true" />
+              View on GitHub
+            </a>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ━━━ FOOTER ━━━ */}
+      <footer className="relative z-10 border-t border-outline-variant/60 py-12 px-6 sm:px-12 bg-surface-container-low">
+        <div className="max-w-[1500px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <BrandArtwork variant="lockup" className="h-16 w-[168px]" />
+          </div>
+          <span className="mono text-[9px] text-outline tracking-wider font-medium">&copy; 2026 RuleForge</span>
+        </div>
+      </footer>
+    </div>
+  );
+};

@@ -1,0 +1,37 @@
+:root {
+  --rf-accent: #00e5ff;
+  --rf-violet: #7c5cff;
+  --rf-critical: #ff6472;
+  --rf-high: #ff9656;
+  --rf-medium: #e9bd55;
+  --rf-low: #6eaaff;
+  --rf-info: #a9b4c3;
+  --rf-focus: #00e5ff;
+}
+.dark {
+  --md-sys-color-primary: 0 229 255;
+  --md-sys-color-on-primary: 0 31 38;
+  --md-sys-color-primary-container: 0 61 72;
+  --md-sys-color-on-primary-container: 163 242 255;
+  --md-sys-color-background: 10 14 20;
+  --md-sys-color-on-background: 229 237 246;
+  --md-sys-color-surface: 13 17 23;
+  --md-sys-color-on-surface: 229 237 246;
+  --md-sys-color-surface-variant: 28 39 52;
+  --md-sys-color-on-surface-variant: 177 192 208;
+  --md-sys-color-surface-container-lowest: 10 14 20;
+  --md-sys-color-surface-container-low: 13 19 27;
+  --md-sys-color-surface-container: 17 25 35;
+  --md-sys-color-surface-container-high: 23 34 46;
+  --md-sys-color-surface-container-highest: 29 42 56;
+  --md-sys-color-outline: 129 149 168;
+  --md-sys-color-outline-variant: 48 65 82;
+}
+:focus-visible { outline: 2px solid var(--rf-focus); outline-offset: 3px; }
+.ruleforge-header { border-bottom: 1px solid rgb(var(--md-sys-color-outline-variant) / .65); }
+.ruleforge-identity { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.ruleforge-avatar { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--rf-accent); border-radius: .6rem; color: var(--rf-accent); font-size: .7rem; font-weight: 700; }
+.ruleforge-user { display: flex; flex-direction: column; line-height: 1.2; }
+.ruleforge-user small { color: rgb(var(--md-sys-color-on-surface-variant)); font-size: .7rem; }
+@media (max-width: 767px) { .ruleforge-user { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
