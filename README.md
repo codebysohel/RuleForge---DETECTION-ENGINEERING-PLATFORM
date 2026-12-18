@@ -75,8 +75,8 @@ RuleForge closes that gap. It is a system of record for every detection you own,
 RuleForge runs against your own Supabase project and your own AI provider keys. It has no dependency on a hosted instance.
 
 ```bash
-git clone https://github.com/arpanraval/optimus-detection-studio.git
-cd optimus-detection-studio
+git clone https://github.com/codebysohel/RuleForge---DETECTION-ENGINEERING-PLATFORM.git
+cd RuleForge---DETECTION-ENGINEERING-PLATFORM
 bun install
 cp .env.example .env.local     # add your Supabase URL + anon key
 bun run setup                  # guided end-to-end install: schema, functions, secrets, automation
@@ -167,8 +167,8 @@ Detection saved → generate-embedding → Gemini embedding (1536-dim)
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/arpanraval/optimus-detection-studio.git
-cd optimus-detection-studio
+git clone https://github.com/codebysohel/RuleForge---DETECTION-ENGINEERING-PLATFORM.git
+cd RuleForge---DETECTION-ENGINEERING-PLATFORM
 bun install
 ```
 
