@@ -350,11 +350,6 @@ Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-o
 ---
 
 <div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/brand/point-field/mark-dark.svg" />
-  <img src="public/brand/point-field/mark-light.svg" alt="" width="56" />
-
 <sub>Built on <a href="https://supabase.com">Supabase</a>, <a href="https://github.com/SigmaHQ/pySigma">pySigma</a>, and the <a href="https://attack.mitre.org">MITRE ATT&CK®</a> knowledge base.</sub>
 
 </div>
